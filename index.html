@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Participle Clauses Practice</title>
+    <style>
+        :root {
+            --primary-color: #4A90E2;
+            --secondary-color: #50E3C2;
+            --background-color: #F4F7F6;
+            --text-color: #333;
+            --card-bg: #FFFFFF;
+            --error-color: #E74C3C;
+            --success-color: #2ECC71;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        input[type="text"] {
+            width: 80%;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        button:hover {
+            background-color: #357ABD;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        /* Quiz Section Styles */
+        #quiz-section {
+            display: none;
+            text-align: left;
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .greeting {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .question-block {
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: #f9fbfd;
+            border-left: 4px solid var(--primary-color);
+            border-radius: 4px;
+        }
+
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .question-hint {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .answer-input {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .feedback {
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 8px;
+            display: none;
+        }
+
+        .correct { color: var(--success-color); }
+        .incorrect { color: var(--error-color); }
+
+        #results-container {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #e8f5e9;
+            border-radius: 8px;
+            color: #2e7d32;
+        }
+
+        .reset-btn {
+            background-color: #95a5a6;
+            margin-left: 10px;
+        }
+        .reset-btn:hover { background-color: #7f8c8d; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card" id="welcome-section">
+        <h1>Participle Clauses Practice</h1>
+        <p class="subtitle">Master your grammar skills. Enter your name to begin!</p>
+        <input type="text" id="user-name" placeholder="Enter your name..." autocomplete="off">
+        <br>
+        <button onclick="startQuiz()">Start Practice</button>
+    </div>
+
+    <div class="card" id="quiz-section">
+        <div class="header-flex">
+            <h1>Practice Exercise</h1>
+            <div class="greeting" id="greeting-display"></div>
+        </div>
+        <p>Combine the two sentences into one using a <strong>participle clause</strong>. Your progress is saved automatically!</p>
+        
+        <div id="questions-container"></div>
+        
+        <button onclick="checkAnswers()">Submit Answers</button>
+        <button class="reset-btn" onclick="resetProgress()">Reset Progress</button>
+
+        <div id="results-container">
+            <h2 id="score-display"></h2>
+            <p>Review your answers above. Correct answers are in green, mistakes are in red.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 10 Practice Questions
+    const questions = [
+        {
+            id: 1,
+            prompt: "They called a lawyer. The lawyer lived nearby.",
+            acceptableAnswers: ["they called a lawyer living nearby"]
+        },
+        {
+            id: 2,
+            prompt: "We broke the computer. The computer belongs to my father.",
+            acceptableAnswers: ["we broke the computer belonging to my father"]
+        },
+        {
+            id: 3,
+            prompt: "The man is in the garden. The man is wearing a blue jumper.",
+            acceptableAnswers: ["the man wearing a blue jumper is in the garden", "the man in the garden is wearing a blue jumper"]
+        },
+        {
+            id: 4,
+            prompt: "We found a doctor. The doctor works at a hospital in Madrid.",
+            acceptableAnswers: ["we found a doctor working at a hospital in madrid"]
+        },
+        {
+            id: 5,
+            prompt: "People will not be allowed to enter. People have arrived late.",
+            acceptableAnswers: ["people arriving late will not be allowed to enter", "people arriving late won't be allowed to enter"]
+        },
+        {
+            id: 6,
+            prompt: "I read a book. The book was written by Jane Austen.",
+            acceptableAnswers: ["i read a book written by jane austen"]
+        },
+        {
+            id: 7,
+            prompt: "The boy was crying. The boy was bitten by a dog.",
+            acceptableAnswers: ["the boy bitten by a dog was crying"]
+        },
+        {
+            id: 8,
+            prompt: "She bought a car. The car runs on electricity.",
+            acceptableAnswers: ["she bought a car running on electricity"]
+        },
+        {
+            id: 9,
+            prompt: "The students were taking the test. The students looked nervous.",
+            acceptableAnswers: ["the students taking the test looked nervous"]
+        },
+        {
+            id: 10,
+            prompt: "I saw a woman. The woman was walking her dog.",
+            acceptableAnswers: ["i saw a woman walking her dog"]
+        }
+    ];
+
+    // DOM Elements
+    const welcomeSection = document.getElementById('welcome-section');
+    const quizSection = document.getElementById('quiz-section');
+    const userNameInput = document.getElementById('user-name');
+    const greetingDisplay = document.getElementById('greeting-display');
+    const questionsContainer = document.getElementById('questions-container');
+    const resultsContainer = document.getElementById('results-container');
+    const scoreDisplay = document.getElementById('score-display');
+
+    // On Load: Check if user exists in localStorage
+    window.onload = () => {
+        const savedName = localStorage.getItem('participleUserName');
+        if (savedName) {
+            startQuiz(savedName);
+        }
+    };
+
+    function startQuiz(savedName = null) {
+        const name = savedName || userNameInput.value.trim();
+        if (!name) {
+            alert("Please enter your name!");
+            return;
+        }
+
+        // Save name to localStorage
+        localStorage.setItem('participleUserName', name);
+        
+        // UI Updates
+        welcomeSection.style.display = 'none';
+        quizSection.style.display = 'block';
+        greetingDisplay.textContent = `Hello, ${name}!`;
+
+        renderQuestions();
+    }
+
+    function renderQuestions() {
+        questionsContainer.innerHTML = '';
+        const savedDrafts = JSON.parse(localStorage.getItem('participleDrafts')) || {};
+
+        questions.forEach((q, index) => {
+            const block = document.createElement('div');
+            block.className = 'question-block';
+            
+            const savedValue = savedDrafts[`q_${q.id}`] || '';
+
+            block.innerHTML = `
+                <div class="question-text">${index + 1}. ${q.prompt}</div>
+                <div class="question-hint">Rewrite using a participle clause:</div>
+                <input type="text" class="answer-input" id="q_${q.id}" value="${savedValue}" placeholder="Type your answer here..." oninput="saveDraft(${q.id}, this.value)">
+                <div class="feedback" id="feedback_${q.id}"></div>
+            `;
+            questionsContainer.appendChild(block);
+        });
+    }
+
+    function saveDraft(id, value) {
+        // Save user inputs to localStorage as they type
+        let drafts = JSON.parse(localStorage.getItem('participleDrafts')) || {};
+        drafts[`q_${id}`] = value;
+        localStorage.setItem('participleDrafts', JSON.stringify(drafts));
+    }
+
+    function checkAnswers() {
+        let score = 0;
+
+        questions.forEach(q => {
+            const inputField = document.getElementById(`q_${q.id}`);
+            const feedbackField = document.getElementById(`feedback_${q.id}`);
+            
+            // Clean the user input: lowercase, trim, remove ending punctuation
+            let userAnswer = inputField.value.toLowerCase().trim().replace(/[.,!?]$/, '');
+            
+            if (q.acceptableAnswers.includes(userAnswer)) {
+                score++;
+                feedbackField.textContent = "Correct!";
+                feedbackField.className = "feedback correct";
+                inputField.style.borderColor = "var(--success-color)";
+            } else {
+                feedbackField.innerHTML = `Incorrect. <br><em>Expected: ${capitalizeFirstLetter(q.acceptableAnswers[0])}.</em>`;
+                feedbackField.className = "feedback incorrect";
+                inputField.style.borderColor = "var(--error-color)";
+            }
+            feedbackField.style.display = "block";
+        });
+
+        // Show Results
+        scoreDisplay.textContent = `You scored ${score} out of 10!`;
+        resultsContainer.style.display = "block";
+    }
+
+    function resetProgress() {
+        if(confirm("Are you sure you want to clear your answers and start over?")) {
+            localStorage.removeItem('participleUserName');
+            localStorage.removeItem('participleDrafts');
+            location.reload();
+        }
+    }
+
+    function capitalizeFirstLetter(string) {
+        return string.charAt(0).toUpperCase() + string.slice(1);
+    }
+</script>
+
+</body>
+</html>
